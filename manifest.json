@@ -1,0 +1,20 @@
+{
+  "name": "ViewHTML — عارض ملفات HTML الفوري",
+  "short_name": "ViewHTML",
+  "description": "افتح وشارك أي ملف HTML فوراً على الآيفون والماك مع دعم كامل لـ CSS و JavaScript وبدون رفع لأي سيرفر.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#4F46E5",
+  "orientation": "any",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

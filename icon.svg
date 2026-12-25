@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="55%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect width="512" height="256" rx="112" fill="url(#shine)"/>
+  <!-- Subtle glass card inside -->
+  <rect x="76" y="106" width="360" height="300" rx="44" fill="#FFFFFF" fill-opacity="0.14" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="6"/>
+  <!-- Top browser dots -->
+  <circle cx="122" cy="148" r="10" fill="#FFFFFF" fill-opacity="0.72"/>
+  <circle cx="156" cy="148" r="10" fill="#FFFFFF" fill-opacity="0.52"/>
+  <circle cx="190" cy="148" r="10" fill="#FFFFFF" fill-opacity="0.36"/>
+  <line x1="78" y1="184" x2="434" y2="184" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="4"/>
+  <!-- Crisp code brackets + play mark -->
+  <path d="M188 242 L134 294 L188 346" fill="none" stroke="#FFFFFF" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M324 242 L378 294 L324 346" fill="none" stroke="#FFFFFF" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M236 250 L292 294 L236 338 Z" fill="#FFFFFF"/>
+</svg>

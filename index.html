@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ViewHTML | Instant HTML Viewer for iPhone &amp; Mac</title>
+  <meta name="description" content="افتح وشارك أي ملف HTML فوراً على الآيفون والماك بكل تصميمه وجافا سكريبت — أو شاركه برابط قصير و QR Code." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ViewHTML" />
+  <meta property="og:title" content="ViewHTML — عارض ملفات HTML الفوري للآيفون والماك" />
+  <meta property="og:description" content="افتح ملف HTML أو ZIP فوراً بكل تصميمه وجافا سكريبت من غير أي مشاكل على iPhone و Mac." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="ViewHTML — عارض ملفات HTML الفوري للآيفون والماك" />
+  <meta name="twitter:description" content="افتح وشارك أي ملف HTML فوراً على الآيفون والماك." />
+  <meta name="theme-color" content="#4F46E5" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0A0D14" media="(prefers-color-scheme: dark)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="ViewHTML" />
+  <meta name="format-detection" content="telephone=no" />
+
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+
+  <!-- Crisp Arabic + English + Monospace typography with instant system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- ======================== TOP NAVIGATION BAR ======================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner container">
+      <a href="#top" class="brand" id="brandHome" aria-label="ViewHTML Home">
+        <span class="brand-logo">
+          <img src="./icon.svg" alt="" width="34" height="34" />
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">ViewHTML</span>
+          <span class="brand-sub" data-i18n="brandSub">عارض HTML الفوري</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#upload" class="nav-link" data-i18n="navOpen">فتح ملف</a>
+        <a href="#recent" class="nav-link" data-i18n="navRecent" id="navRecentLink" hidden>الأخيرة</a>
+        <a href="#samples" class="nav-link" data-i18n="navSamples">أمثلة</a>
+        <a href="#why" class="nav-link" data-i18n="navWhy">ليش الآيفون؟</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="langToggle" aria-label="Switch language" title="AR / EN">
+          <span class="lang-label">EN</span>
+        </button>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+        <button type="button" class="btn btn-primary btn-sm" id="headerUploadBtn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <span data-i18n="headerUpload">رفع ملف</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================== LANDING / UPLOAD VIEW ======================== -->
+  <main id="landingView" class="landing-view">
+    <div id="top" class="ambient-glow" aria-hidden="true"></div>
+
+    <!-- HERO + DROPZONE (Immediately functional above the fold) -->
+    <section class="hero container" id="upload">
+      <div class="hero-badge">
+        <span class="status-dot"></span>
+        <span data-i18n="heroBadge">يعمل 100% على iPhone و Mac • خصوصية تامة داخل متصفحك</span>
+      </div>
+
+      <h1 class="hero-title" data-i18n="heroTitle">
+        افتح أي ملف HTML فوراً<br />
+        <span class="gradient-text">كأنك فاتحه على كمبيوتر</span>
+      </h1>
+
+      <p class="hero-desc" data-i18n="heroDesc">
+        الآيفون والماك بيعرضوا ملفات HTML المبعوتة على واتساب أو الإيميل ككود خام أو بدون JavaScript.
+        ارفع الملف هنا وافتحه فوراً بكل تصميمه وتفاعلاته — أو شاركه برابط و QR Code يفتح بضغطة واحدة.
+      </p>
+
+      <!-- MAIN UPLOAD CARD -->
+      <div class="upload-card glass-surface">
+        <!-- Tabs: File Upload | Paste Code -->
+        <div class="upload-tabs" role="tablist">
+          <button type="button" class="upload-tab active" role="tab" aria-selected="true" data-tab="file" id="tabFileBtn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+            <span data-i18n="tabFile">رفع ملف أو مشروع</span>
+          </button>
+          <button type="button" class="upload-tab" role="tab" aria-selected="false" data-tab="paste" id="tabPasteBtn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+            <span data-i18n="tabPaste">لصق كود HTML</span>
+          </button>
+        </div>
+
+        <!-- TAB 1: DROPZONE -->
+        <div class="tab-panel active" id="panelFile">
+          <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload HTML file">
+            <input type="file" id="fileInput" accept=".html,.htm,.xhtml,.zip,.svg,.txt,.css,.js,.mjs,.json,.png,.jpg,.jpeg,.gif,.webp,.ico,.woff,.woff2" multiple hidden />
+            <input type="file" id="folderInput" webkitdirectory directory multiple hidden />
+
+            <div class="dropzone-icon-wrap">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+            </div>
+
+            <div class="dropzone-copy">
+              <p class="dropzone-title" data-i18n="dropTitle">اسحب ملف HTML وأفلته هنا، أو اضغط للاختيار</p>
+              <p class="dropzone-hint" data-i18n="dropHint">يدعم ملف <code>.html</code> واحد أو أرشيف <code>.zip</code> أو مشروع كامل (HTML + CSS + JS + صور)</p>
+            </div>
+
+            <div class="dropzone-actions">
+              <button type="button" class="btn btn-primary btn-lg" id="chooseFilesBtn">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                </svg>
+                <span data-i18n="chooseFile">اختر ملف HTML</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-lg" id="chooseFolderBtn">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"></path>
+                </svg>
+                <span data-i18n="chooseFolder">رفع مجلد كامل</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="dropzone-footer">
+            <span class="privacy-chip">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              <span data-i18n="privacyChip">ملفاتك لا تُرفع لأي سيرفر — كل شيء يعمل محلياً داخل جهازك</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- TAB 2: PASTE CODE -->
+        <div class="tab-panel" id="panelPaste">
+          <div class="paste-header">
+            <input type="text" id="pasteFilename" class="input-sm" value="index.html" placeholder="index.html" aria-label="File name" dir="ltr" />
+            <div class="paste-quick-actions">
+              <button type="button" class="btn btn-ghost btn-sm" id="pasteFromClipboardBtn" data-i18n="pasteClipboard">لصق من الحافظة</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="clearPasteBtn" data-i18n="clear">مسح</button>
+            </div>
+          </div>
+          <textarea
+            id="pasteTextarea"
+            class="code-textarea"
+            dir="ltr"
+            spellcheck="false"
+            placeholder="<!DOCTYPE html>&#10;<html>&#10;  <head><title>My Page</title></head>&#10;  <body>&#10;    <h1>Hello from iPhone!</h1>&#10;  </body>&#10;</html>"
+          ></textarea>
+          <div class="paste-footer">
+            <span class="paste-hint" data-i18n="pasteHint">الصق كود HTML كامل أو حتى جزء HTML وسيتم تشغيله فوراً</span>
+            <button type="button" class="btn btn-primary" id="runPasteBtn">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+              <span data-i18n="runNow">افتح وشغّل الآن</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUICK SAMPLE PILLS -->
+      <div class="sample-pills-row" id="samples">
+        <span class="pills-label" data-i18n="trySample">جرّب بمثال جاهز:</span>
+        <button type="button" class="sample-pill" data-sample="dashboard">
+          <span class="pill-dot indigo"></span>
+          <span data-i18n="sampleDashboard">لوحة تحكم تفاعلية</span>
+        </button>
+        <button type="button" class="sample-pill" data-sample="invitation">
+          <span class="pill-dot emerald"></span>
+          <span data-i18n="sampleInvitation">دعوة إلكترونية بالعدّ التنازلي</span>
+        </button>
+        <button type="button" class="sample-pill" data-sample="resume">
+          <span class="pill-dot amber"></span>
+          <span data-i18n="sampleResume">سيرة ذاتية جاهزة للطباعة</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- RECENT FILES SECTION (Auto-shown when local history has items) -->
+    <section class="recent-section container" id="recent" hidden>
+      <div class="section-head-inline">
+        <div>
+          <h2 class="section-title-sm" data-i18n="recentTitle">الملفات الأخيرة على جهازك</h2>
+          <p class="section-sub-sm" data-i18n="recentSub">مكتبة دائمة داخل متصفحك (IndexedDB) تدعم الملفات الكبيرة والتثبيت</p>
+        </div>
+        <div class="recent-toolbar">
+          <input type="search" id="recentSearchInput" class="input-sm recent-search" data-i18n-placeholder="searchLibrary" placeholder="بحث في المكتبة..." />
+          <button type="button" class="btn btn-ghost btn-sm text-danger" id="clearHistoryBtn" data-i18n="clearAll">مسح الكل</button>
+        </div>
+      </div>
+      <div class="recent-grid" id="recentGrid"></div>
+    </section>
+
+    <!-- 3 CORE VALUE PROPS -->
+    <section class="features-section container">
+      <div class="features-grid">
+        <article class="feature-card">
+          <div class="feature-icon indigo">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+              <line x1="12" y1="18" x2="12.01" y2="18"></line>
+            </svg>
+          </div>
+          <h3 data-i18n="feat1Title">مصمم للآيفون والماك أولاً</h3>
+          <p data-i18n="feat1Desc">يشغّل CSS و JavaScript والخطوط والرسوميات والأنيميشن كاملة على Safari و Chrome، مع دعم ملء الشاشة وإضافة الموقع للشاشة الرئيسية كتطبيق.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon emerald">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+          </div>
+          <h3 data-i18n="feat2Title">خصوصية وأمان داخل Sandbox</h3>
+          <p data-i18n="feat2Desc">كل ملف بيُفتح في بيئة معزولة تماماً داخل جهازك دون رفع أي بايت لسيرفر خارجي، مع زر لتشغيل أو إيقاف JavaScript وقت ما تحب.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon sky">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+          </div>
+          <h3 data-i18n="feat3Title">شارك رابط أو QR Code فوراً</h3>
+          <p data-i18n="feat3Desc">بدل ما تبعت ملف HTML يبوظ عند صاحبك على الآيفون، اضغط مشاركة وهتاخد رابط مضغوط و QR Code يفتح الصفحة كاملة فوراً.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- WHY IPHONE BREAKS HTML + COMPARISON -->
+    <section class="why-section container" id="why">
+      <div class="section-center-head">
+        <span class="eyebrow" data-i18n="whyEyebrow">الحل الجذري</span>
+        <h2 class="section-title" data-i18n="whyTitle">ليه ملفات HTML مبتفتحش صح على الآيفون والماك؟</h2>
+        <p class="section-desc" data-i18n="whyDesc">عارض الملفات المدمج (Quick Look) في iOS و macOS بيمنع تشغيل JavaScript والملفات المرتبطة لأسباب أمنية — عشان كده بيظهر لك كود أو صفحة مكسورة.</p>
+      </div>
+
+      <div class="compare-grid">
+        <div class="compare-card bad">
+          <div class="compare-badge bad">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+            <span data-i18n="cmpBadLabel">الفتح العادي على واتساب / الملفات</span>
+          </div>
+          <ul class="compare-list">
+            <li data-i18n="cmpBad1">JavaScript والأزرار التفاعلية معطّلة بالكامل</li>
+            <li data-i18n="cmpBad2">أحياناً يظهر نص الكود الخام بدل التصميم</li>
+            <li data-i18n="cmpBad3">ملفات CSS والصور المرفقة بتضيع ولا تتحمل</li>
+            <li data-i18n="cmpBad4">مفيش تحكم في مقاس الشاشة أو الطباعة كـ PDF</li>
+          </ul>
+        </div>
+
+        <div class="compare-card good">
+          <div class="compare-badge good">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span data-i18n="cmpGoodLabel">مع ViewHTML</span>
+          </div>
+          <ul class="compare-list">
+            <li data-i18n="cmpGood1">تشغيل كامل 100% لـ HTML5 و CSS3 و JavaScript</li>
+            <li data-i18n="cmpGood2">دعم رفع عدة ملفات أو مجلد كامل ودمجها تلقائياً</li>
+            <li data-i18n="cmpGood3">معاينة بإطار الآيفون والآيباد والماك + ملء الشاشة</li>
+            <li data-i18n="cmpGood4">رابط مشاركة مباشر و QR Code + تصدير كملف واحد أو PDF</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- INSTALL ON IPHONE BANNER -->
+      <div class="ios-tip-banner glass-surface">
+        <div class="ios-tip-icon">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v13"></path>
+            <polyline points="8 6 12 2 16 6"></polyline>
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+          </svg>
+        </div>
+        <div class="ios-tip-content">
+          <h3 data-i18n="iosTipTitle">ثبّته على شاشة الآيفون كتطبيق في ثانيتين</h3>
+          <p data-i18n="iosTipDesc">افتح الموقع في Safari ← اضغط زر المشاركة (Share) ← اختر «إضافة إلى الشاشة الرئيسية» (Add to Home Screen).</p>
+        </div>
+        <button type="button" class="btn btn-secondary" id="openIosGuideBtn" data-i18n="iosTipBtn">عرض الخطوات</button>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img src="./icon.svg" alt="" width="24" height="24" />
+          <span>ViewHTML</span>
+          <span class="footer-sep">•</span>
+          <span data-i18n="footerNote">خصوصية كاملة بدون سيرفر — يعالج كل ملف محلياً داخل متصفحك.</span>
+        </div>
+        <div class="footer-links">
+          <button type="button" class="footer-link-btn" id="footerGuideBtn" data-i18n="footerGuide">دليل الآيفون والماك</button>
+          <a href="#upload" class="footer-link-btn" data-i18n="footerOpen">افتح ملف</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ======================== FULL INTERACTIVE VIEWER WORKSPACE ======================== -->
+  <section id="viewerView" class="viewer-view" hidden aria-label="HTML Viewer Workspace">
+    <!-- Viewer Toolbar -->
+    <div class="viewer-toolbar">
+      <div class="toolbar-group toolbar-left">
+        <button type="button" class="tool-btn" id="backToHomeBtn" title="Back" aria-label="Back to upload">
+          <svg class="flip-rtl" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span class="hide-sm" data-i18n="back">رجوع</span>
+        </button>
+
+        <div class="file-meta">
+          <span class="file-live-dot" id="liveDot" title="Rendered"></span>
+          <input type="text" class="file-name-input" id="viewerFileName" value="index.html" dir="ltr" aria-label="File name" />
+          <span class="meta-badge" id="viewerFileSize">0 KB</span>
+          <span class="meta-badge meta-badge-accent" id="viewerBundleBadge" hidden></span>
+        </div>
+      </div>
+
+      <!-- Center: View Mode & Device Switcher -->
+      <div class="toolbar-group toolbar-center">
+        <div class="segmented" role="group" aria-label="View mode">
+          <button type="button" class="seg-btn active" data-mode="preview" id="modePreviewBtn" data-i18n="modePreview">معاينة</button>
+          <button type="button" class="seg-btn" data-mode="split" id="modeSplitBtn" data-i18n="modeSplit">مقسم</button>
+          <button type="button" class="seg-btn" data-mode="code" id="modeCodeBtn" data-i18n="modeCode">الكود</button>
+        </div>
+
+        <div class="device-group" role="group" aria-label="Device frame">
+          <button type="button" class="device-btn active" data-device="full" title="Full viewport" aria-label="Full viewport">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <polyline points="9 21 3 21 3 15"></polyline>
+              <line x1="21" y1="3" x2="14" y2="10"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+          </button>
+          <button type="button" class="device-btn" data-device="desktop" title="MacBook / Desktop" aria-label="Desktop frame">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+          </button>
+          <button type="button" class="device-btn" data-device="tablet" title="iPad / Tablet" aria-label="Tablet frame">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+              <line x1="12" y1="18" x2="12.01" y2="18"></line>
+            </svg>
+          </button>
+          <button type="button" class="device-btn" data-device="mobile" title="iPhone" aria-label="iPhone frame">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="2" width="12" height="20" rx="2.5" ry="2.5"></rect>
+              <line x1="10" y1="5" x2="14" y2="5"></line>
+              <line x1="12" y1="18" x2="12.01" y2="18"></line>
+            </svg>
+          </button>
+          <select id="applePresetSelect" class="preset-select" aria-label="Apple device preset" hidden>
+            <option value="393x852">iPhone 16 Pro (393×852)</option>
+            <option value="440x956">iPhone 16 Pro Max (440×956)</option>
+            <option value="375x667">iPhone SE (375×667)</option>
+            <option value="820x1180">iPad Air (820×1180)</option>
+            <option value="768x1024">iPad Mini (768×1024)</option>
+            <option value="1280x832">MacBook Air (1280×832)</option>
+          </select>
+          <button type="button" class="device-btn" id="fitScreenBtn" title="Auto-fit frame" aria-label="Auto-fit frame" hidden>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+            </svg>
+          </button>
+          <button type="button" class="device-btn" id="rotateBtn" title="Rotate orientation" aria-label="Rotate orientation" hidden>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path>
+              <path d="M21 3v5h-5"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="zoom-group hide-md" role="group" aria-label="Zoom">
+          <button type="button" class="tool-icon-btn" id="zoomOutBtn" aria-label="Zoom out">−</button>
+          <span class="zoom-label" id="zoomLabel">100%</span>
+          <button type="button" class="tool-icon-btn" id="zoomInBtn" aria-label="Zoom in">+</button>
+        </div>
+      </div>
+
+      <!-- Right: iOS Doctor, Security, Console, Share, Actions -->
+      <div class="toolbar-group toolbar-right">
+        <button type="button" class="tool-btn ios-score-btn good" id="iosScoreBtn" title="iOS / Safari Compatibility Doctor">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path>
+            <path d="m9 12 2 2 4-4"></path>
+          </svg>
+          <span id="iosScoreLabel" dir="ltr">iOS 100</span>
+        </button>
+
+        <button type="button" class="tool-btn js-toggle active" id="jsToggleBtn" title="Toggle JavaScript execution">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          <span class="hide-lg" id="jsToggleLabel">JS مفعّل</span>
+        </button>
+
+        <button type="button" class="tool-icon-btn" id="consoleToggleBtn" title="Console" aria-label="Toggle console">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="4 17 10 11 4 5"></polyline>
+            <line x1="12" y1="19" x2="20" y2="19"></line>
+          </svg>
+          <span class="console-badge" id="consoleBadge" hidden>0</span>
+        </button>
+
+        <button type="button" class="tool-icon-btn" id="reloadPreviewBtn" title="Reload preview" aria-label="Reload">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+            <path d="M3 3v5h5"></path>
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+            <path d="M16 16h5v5"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="tool-icon-btn hide-sm" id="printBtn" title="Print / PDF" aria-label="Print or Save as PDF">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+        </button>
+
+        <button type="button" class="tool-icon-btn" id="downloadBtn" title="Download HTML" aria-label="Download HTML">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+        </button>
+
+        <button type="button" class="tool-icon-btn" id="fullscreenBtn" title="Fullscreen" aria-label="Fullscreen">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="btn btn-primary btn-sm" id="shareBtn">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+          </svg>
+          <span data-i18n="share">مشاركة</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Safe Mode Notice Banner (Shown when JS is disabled) -->
+    <div class="safe-banner" id="safeBanner" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+      </svg>
+      <span data-i18n="safeBannerText">الوضع الآمن مفعّل — JavaScript موقوف مؤقتاً لحمايتك.</span>
+      <button type="button" class="safe-banner-action" id="enableJsQuickBtn" data-i18n="enableJs">تفعيل JavaScript</button>
+    </div>
+
+    <!-- Workspace Body (Code Editor + Resizer + Preview Stage) -->
+    <div class="viewer-body mode-preview" id="viewerBody">
+      <!-- CODE PANE -->
+      <div class="code-pane" id="codePane">
+        <div class="code-pane-bar">
+          <span class="code-pane-title" data-i18n="codeEditorTitle">محرر الكود المباشر</span>
+          <div class="code-pane-actions">
+            <input type="search" class="code-search-input" id="codeSearchInput" placeholder="بحث..." data-i18n-placeholder="searchCode" dir="ltr" />
+            <button type="button" class="mini-btn" id="wordWrapBtn" title="Word wrap" data-i18n="wrap">التفاف</button>
+            <button type="button" class="mini-btn" id="copyCodeBtn" data-i18n="copy">نسخ</button>
+          </div>
+        </div>
+        <div class="code-editor-wrap" dir="ltr">
+          <div class="line-numbers" id="lineNumbers" aria-hidden="true">1</div>
+          <textarea id="codeEditor" class="code-editor" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+        </div>
+        <div class="code-pane-status" dir="ltr">
+          <span id="codeStats">0 lines • 0 chars</span>
+          <span id="codeMatchStatus"></span>
+        </div>
+      </div>
+
+      <!-- DRAGGABLE RESIZER -->
+      <div class="split-resizer" id="splitResizer" role="separator" aria-orientation="vertical" aria-label="Resize panes">
+        <span class="resizer-grip"></span>
+      </div>
+
+      <!-- PREVIEW STAGE -->
+      <div class="preview-stage device-full" id="previewStage">
+        <div class="stage-inner" id="stageInner">
+          <div class="device-frame" id="deviceFrame">
+            <!-- Mac chrome bar (visible in desktop mode) -->
+            <div class="mac-chrome" id="macChrome" aria-hidden="true">
+              <div class="mac-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <div class="mac-url-bar" id="macUrlBar" dir="ltr">index.html</div>
+              <div class="mac-spacer"></div>
+            </div>
+
+            <!-- iPhone Dynamic Island (visible in mobile mode) -->
+            <div class="iphone-notch" aria-hidden="true">
+              <span class="dynamic-island"></span>
+            </div>
+
+            <!-- The Sandboxed Iframe -->
+            <iframe
+              id="previewIframe"
+              class="preview-iframe"
+              title="HTML Live Preview"
+              sandbox="allow-scripts allow-forms allow-modals allow-popups allow-downloads allow-popups-to-escape-sandbox"
+              referrerpolicy="no-referrer"
+            ></iframe>
+
+            <!-- iPhone Home Indicator -->
+            <div class="iphone-home-bar" aria-hidden="true"><span></span></div>
+          </div>
+        </div>
+
+        <!-- Floating App Control Pill in Fullscreen (iOS-friendly!) -->
+        <div class="fullscreen-pill-bar" id="exitFullscreenBtn" hidden>
+          <button type="button" class="fp-btn" id="fpReloadBtn" title="Reload" aria-label="Reload">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+              <path d="M3 3v5h5"></path>
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+            </svg>
+          </button>
+          <button type="button" class="fp-btn" id="fpShareBtn" title="Share" aria-label="Share">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+              <polyline points="16 6 12 2 8 6"></polyline>
+              <line x1="12" y1="2" x2="12" y2="15"></line>
+            </svg>
+          </button>
+          <button type="button" class="fp-btn fp-exit" id="fpExitBtn">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+            <span data-i18n="exitFullscreen">إنهاء ملء الشاشة</span>
+          </button>
+        </div>
+
+        <!-- Drag overlay inside viewer to open a new file instantly -->
+        <div class="viewer-drop-overlay" id="viewerDropOverlay" hidden>
+          <div class="viewer-drop-box">
+            <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <p data-i18n="dropToReplace">أفلت الملف هنا لفتحه فوراً</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLLAPSIBLE CONSOLE DRAWER -->
+    <div class="console-drawer" id="consoleDrawer" hidden>
+      <div class="console-header">
+        <span class="console-title">Console</span>
+        <div class="console-actions">
+          <button type="button" class="mini-btn" id="clearConsoleBtn" data-i18n="clear">مسح</button>
+          <button type="button" class="mini-btn" id="closeConsoleBtn" aria-label="Close console">×</button>
+        </div>
+      </div>
+      <div class="console-logs" id="consoleLogs" dir="ltr">
+        <div class="console-empty" data-i18n="consoleEmpty">لا توجد رسائل أو أخطاء بعد.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== SHARE MODAL (LINK + QR CODE) ======================== -->
+  <div class="modal-backdrop" id="shareModal" hidden aria-modal="true" role="dialog" aria-labelledby="shareModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="shareModalTitle" data-i18n="shareTitle">مشاركة الملف كرابط مباشر</h3>
+          <p class="modal-sub" data-i18n="shareSub">ابعت الرابط لصاحبك على الآيفون أو الماك يفتحه فوراً بدون ما يحتاج يحمّل ملف</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="shareModal" aria-label="Close">×</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="share-stats" id="shareStats">
+          <div class="stat-pill">
+            <span data-i18n="origSize">الحجم الأصلي</span>
+            <strong id="shareOrigSize">0 KB</strong>
+          </div>
+          <div class="stat-pill">
+            <span data-i18n="linkSize">حجم الرابط المضغوط</span>
+            <strong id="shareCompressedSize">0 KB</strong>
+          </div>
+          <div class="stat-pill accent">
+            <span data-i18n="savings">توفير الضغط</span>
+            <strong id="shareSavings">0%</strong>
+          </div>
+        </div>
+
+        <div class="share-warning" id="shareWarning" hidden></div>
+
+        <div class="share-grid" id="shareContent">
+          <div class="qr-box" id="qrBox">
+            <canvas id="qrCanvas" width="220" height="220"></canvas>
+            <div class="qr-placeholder" id="qrPlaceholder" hidden>
+              <svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                <path d="M14 14h3v3h-3zM20 14v.01M20 17v4h-4M14 20h.01"></path>
+              </svg>
+              <span class="qr-ph-badge" dir="ltr">Max 2.9 KB QR</span>
+              <p class="qr-ph-text" data-i18n="qrPhText">اربط Upstash Redis على Vercel ليظهر QR لأي ملف مهما كان حجمه</p>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="downloadQrBtn">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span data-i18n="downloadQr">تحميل QR</span>
+            </button>
+          </div>
+
+          <div class="share-controls">
+            <label class="field-label" for="shareLinkInput" data-i18n="shareLinkLabel">الرابط المباشر (مضغوط بدون سيرفر)</label>
+            <label class="toggle-check">
+              <input type="checkbox" id="shareMinifyCheck" />
+              <span data-i18n="shareMinifyLabel">ضغط إضافي للمشاركة (إزالة التعليقات والمسافات الزائدة)</span>
+            </label>
+            <div class="copy-input-row">
+              <input type="text" id="shareLinkInput" class="input-full" readonly dir="ltr" />
+              <button type="button" class="btn btn-primary" id="copyShareLinkBtn" data-i18n="copyLink">نسخ الرابط</button>
+            </div>
+
+            <div class="share-buttons-row">
+              <button type="button" class="btn btn-secondary flex-1" id="nativeShareBtn">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+                  <polyline points="16 6 12 2 8 6"></polyline>
+                  <line x1="12" y1="2" x2="12" y2="15"></line>
+                </svg>
+                <span data-i18n="nativeShare">AirDrop / مشاركة</span>
+              </button>
+              <a href="#" class="btn btn-whatsapp flex-1" id="whatsappShareBtn" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+                <span data-i18n="sendWhatsapp">واتساب</span>
+              </a>
+            </div>
+
+            <div class="share-note">
+              <strong data-i18n="shareNoteTitle">ملاحظة ذكية:</strong>
+              <span data-i18n="shareNoteText">المحتوى مضغوط ومخزّن بالكامل داخل الرابط نفسه (بعد علامة #)، فلا يصل لأي سيرفر ويبقى خاصاً تماماً.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="share-fallback" id="shareFallback" hidden>
+          <p data-i18n="shareFallbackDesc">هذا الملف كبير جداً للتحويل لرابط مضغوط (أو يحتوي على صور كبيرة). يمكنك تحميله كملف HTML واحد متكامل أو رفعه مجاناً على Netlify Drop / Cloudflare Pages للحصول على رابط دائم.</p>
+          <div class="share-buttons-row">
+            <button type="button" class="btn btn-primary" id="fallbackDownloadBtn" data-i18n="downloadSingle">تحميل كملف HTML واحد</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== IOS / MAC GUIDE MODAL ======================== -->
+  <div class="modal-backdrop" id="iosGuideModal" hidden aria-modal="true" role="dialog" aria-labelledby="iosGuideTitle">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <div>
+          <h3 id="iosGuideTitle" data-i18n="guideModalTitle">دليل الآيفون والماك السريع</h3>
+          <p class="modal-sub" data-i18n="guideModalSub">إزاي تستخدم ViewHTML بأفضل شكل على أجهزة Apple</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="iosGuideModal" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body guide-steps">
+        <div class="guide-step">
+          <span class="step-num">1</span>
+          <div>
+            <h4 data-i18n="gStep1Title">وصلك ملف HTML على واتساب؟</h4>
+            <p data-i18n="gStep1Desc">اضغط على الملف ← اختر زر المشاركة ← «حفظ في الملفات» (Save to Files)، ثم افتح ViewHTML وارفعه فوراً.</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <span class="step-num">2</span>
+          <div>
+            <h4 data-i18n="gStep2Title">أضفه للشاشة الرئيسية كتطبيق</h4>
+            <p data-i18n="gStep2Desc">في متصفح Safari اضغط أيقونة المشاركة (Share) ← «إضافة إلى الشاشة الرئيسية» (Add to Home Screen) وهيبقى عندك أيقونة ViewHTML جاهزة دائماً حتى بدون إنترنت.</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <span class="step-num">3</span>
+          <div>
+            <h4 data-i18n="gStep3Title">الأفضل: شاركه كرابط من البداية</h4>
+            <p data-i18n="gStep3Desc">قبل ما تبعت ملف HTML لأي حد على iPhone أو Mac، افتحه هنا واضغط «مشاركة» وخد رابط أو QR Code يفتح معاه بضغطة واحدة.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== IOS / SAFARI DOCTOR MODAL ======================== -->
+  <div class="modal-backdrop" id="iosDoctorModal" hidden aria-modal="true" role="dialog" aria-labelledby="iosDoctorTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="iosDoctorTitle" data-i18n="doctorTitle">فاحص توافق الآيفون و Safari</h3>
+          <p class="modal-sub" data-i18n="doctorSub">فحص ذكي لمشاكل JavaScript و CSS على iOS مع إصلاح تلقائي بضغطة واحدة</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="iosDoctorModal" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="doctor-summary">
+          <div class="doctor-score-ring good" id="doctorScoreRing">
+            <span id="doctorScoreNum">100</span>
+            <small>/100</small>
+          </div>
+          <div class="doctor-summary-copy">
+            <h4 id="doctorStatusHeading" data-i18n="doctorPerfect">الملف متوافق تماماً مع الآيفون والماك!</h4>
+            <p id="doctorStatusSub" data-i18n="doctorShieldNote">درع الحماية ضد أخطاء localStorage / sessionStorage مفعّل تلقائياً داخل المعاينة.</p>
+          </div>
+        </div>
+
+        <div class="doctor-issues" id="doctorIssuesList"></div>
+
+        <div class="doctor-actions">
+          <button type="button" class="btn btn-primary" id="doctorAutoFixBtn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+            </svg>
+            <span data-i18n="doctorAutoFix">إصلاح تلقائي للآيفون</span>
+          </button>
+          <button type="button" class="btn btn-secondary" id="doctorExportBtn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span data-i18n="doctorExport">تصدير نسخة محسّنة للآيفون</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== TOAST CONTAINER ======================== -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ======================== SCRIPTS ======================== -->
+  <script src="./i18n.js"></script>
+  <script src="./qrcode.js"></script>
+  <script src="./zip.js"></script>
+  <script src="./ios-doctor.js"></script>
+  <script src="./library.js"></script>
+  <script src="./samples.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
